@@ -1,0 +1,14 @@
+# public/.htaccess — Racine du site
+
+# Bloquer l'accès direct aux dossiers sensibles (sécurité supplémentaire,
+# en plus du fait qu'ils sont déjà hors du dossier public/ pour includes/ et sql/)
+<FilesMatch "\.(env|sql|md)$">
+  Require all denied
+</FilesMatch>
+
+# URLs propres (optionnel, si vous voulez /idee/5 au lieu de /idee.php?id=5)
+# RewriteEngine On
+# RewriteRule ^idee/([0-9]+)$ idee.php?id=$1 [L,QSA]
+
+# Désactiver le listing de répertoires
+Options -Indexes
